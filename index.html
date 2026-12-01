@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyce Vilar Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE a design lead's portfolio at night: confident, quiet, editorial
+   IDEA a printed monograph on black stock: huge name, numbered work, photos in black and white until you look closer
+   PICTURE the work itself: large B&W project images that turn to colour on hover, abstract grain fields where there is no photo
+   COLOUR near-black ground, off-white ink, one grey for metadata; colour comes only from the photos
+   TYPE Inter Tight 600 very large for the name and titles, Inter for text
+   LAYOUT laptop: name across the top, statement and facts beneath, two-column numbered work grid; phone: one column in the same order */
+:root{color-scheme:dark;--bg:#0d0d0e;--ink:#ecebe8;--soft:#8d8c89;--line:#2a2a2b;--panel:#161617;--menu:#000;--dim:#4a4a4b;--grain:.07}
+:root[data-site=light]{color-scheme:light;--bg:#f3f2ee;--ink:#151515;--soft:#6a6965;--line:#dcdbd5;--panel:#e7e6e1;--menu:#f3f2ee;--dim:#bdbcb6;--grain:.05}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:var(--grain);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1360px;margin:0 auto;padding-inline:max(4vw,16px)}
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px}
+.logo{font:600 15px "Inter Tight",sans-serif;text-decoration:none;letter-spacing:-.01em}
+.logo span{color:var(--soft);font-weight:400}
+.mbtn{background:none;border:0;color:inherit;font:500 14px Inter,sans-serif;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;padding:0}
+.mbtn i{display:grid;gap:5px;width:22px}
+.mbtn i b{display:block;height:1.5px;background:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.menu{position:fixed;inset:0;z-index:40;background:var(--menu);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:4vw;padding:100px max(4vw,16px) 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.menu.on{opacity:1;visibility:visible}
+.menu .close{position:absolute;top:8px;right:max(4vw,16px);background:none;border:0;color:var(--ink);font:500 14px Inter;cursor:pointer;min-height:44px}
+.menu ol{list-style:none;margin:0;padding:0}
+.menu ol a{display:flex;gap:18px;align-items:baseline;font:600 clamp(30px,5.4vw,68px)/1.08 "Inter Tight",sans-serif;letter-spacing:-.03em;text-decoration:none;color:var(--soft);transition:color .2s}
+.menu ol a:hover,.menu ol a:focus-visible{color:var(--ink)}
+.menu ol a small{font:400 14px Inter;color:var(--soft)}
+.menu aside{align-self:end;color:var(--soft);font-size:15px}
+.hero{padding-block:clamp(40px,7vw,96px) clamp(36px,5vw,64px)}
+.name{font:700 clamp(72px,16vw,248px)/.86 "Inter Tight",sans-serif;letter-spacing:-.055em;margin:0;white-space:nowrap}
+.htop{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:end}
+.htop .stmt{font:500 clamp(20px,2.1vw,30px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 .6em;max-width:28ch;justify-self:end}
+.hrow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:clamp(32px,4vw,56px) 0 0;border-top:1px solid var(--line)}
+.hrow>div{padding:20px 18px 0 0}
+.hrow>div+div{padding-left:18px;border-left:1px solid var(--line)}
+.hrow dt{color:var(--soft);font-size:14px}
+.hrow dd{margin:6px 0 0;font-size:15px}
+.shead{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:16px;margin-bottom:26px;color:var(--soft);font-size:15px}
+.shead h2{font:600 clamp(26px,3vw,38px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;color:var(--ink);margin:0}
+.work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(16px,2vw,28px);padding-bottom:clamp(60px,8vw,120px)}
+.card{text-decoration:none;display:block}
+.card:nth-child(2n){margin-top:clamp(0px,7vw,110px)}
+.thumb{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--panel)}
+.thumb img,.thumb svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.78) contrast(1.06);transition:filter .6s,transform .8s}
+.card:hover .thumb img,.card:focus-visible .thumb img{filter:none;transform:scale(1.025)}
+.thumb .big{position:absolute;left:22px;bottom:16px;font:600 clamp(40px,5vw,72px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--ink)}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:baseline;padding-top:14px}
+.meta .n{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.meta h3{font:600 clamp(20px,1.9vw,26px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:0}
+.meta p{grid-column:2/3;margin:2px 0 0;color:var(--soft);font-size:15px}
+.meta .k{font-size:15px;white-space:nowrap;text-align:right}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:clamp(60px,8vw,120px)}
+.nums div{padding:22px 18px 0 0;border-right:1px solid var(--line);padding-left:18px}
+.nums div:first-child{padding-left:0}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:600 clamp(36px,4.6vw,68px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.nums span{display:block;margin-top:10px;color:var(--soft);font-size:15px;max-width:24ch}
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-bottom:clamp(60px,8vw,120px)}
+.lead h3{font:600 20px "Inter Tight",sans-serif;margin:0 0 8px;letter-spacing:-.01em}
+.lead p{margin:0;color:var(--soft)}
+.brands{margin-bottom:clamp(60px,8vw,110px)}
+.brands>p{margin:0 0 18px;color:var(--soft);font-size:15px;border-top:1px solid var(--line);padding-top:16px}
+.brands ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 0}
+.brands li{font:600 clamp(26px,3.6vw,52px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);padding-right:.55em}
+.brands li::after{content:"/";color:var(--line);padding-left:.55em}
+.brands li:last-child::after{content:""}
+.brands li small{display:none}
+.contact{border-top:1px solid var(--line);padding-block:clamp(40px,6vw,80px)}
+.contact p{color:var(--soft);margin:0 0 10px}
+.contact a.big{display:inline-block;font:700 clamp(44px,9vw,140px)/.95 "Inter Tight",sans-serif;letter-spacing:-.05em;text-decoration:none;transition:color .2s}
+.contact a.big:hover{color:var(--soft)}
+footer .wrap{border-top:1px solid var(--line);padding-block:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:var(--soft)}
+.case{display:none}
+.case.on{display:block}
+body.reading .home{display:none}
+.chero{position:relative;height:min(70svh,700px);min-height:360px;overflow:hidden}
+.chero img.art,.chero svg.art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chero img.art{filter:grayscale(1) brightness(.6) contrast(1.08)}
+.chero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),color-mix(in srgb,var(--bg) 0%,transparent) 55%)}
+.chero .in{position:absolute;z-index:2;left:0;right:0;bottom:clamp(20px,4vw,48px)}
+.chero .cat{color:var(--soft);margin:0 0 6px;font-size:15px}
+.chero h1{font:700 clamp(44px,8.5vw,128px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0;text-wrap:balance}
+.band{padding-block:clamp(28px,4vw,56px) clamp(60px,8vw,110px)}
+.sum{font:500 clamp(22px,2.4vw,32px)/1.3 "Inter Tight",sans-serif;letter-spacing:-.015em;margin:0 0 40px;max-width:46ch}
+.ficha{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border-block:1px solid var(--line);padding:18px 0;margin:0 0 clamp(40px,5vw,64px)}
+.ficha dt{font-size:14px;color:var(--soft)}
+.ficha dd{margin:4px 0 0;font-size:15px}
+.cgrid{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,4vw,64px);border-top:1px solid var(--line);padding:26px 0}
+.cgrid h2{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
+.cgrid p,.cgrid ol,.cgrid ul{max-width:68ch;margin-top:0}
+.cgrid ol,.cgrid ul{padding-left:20px}
+.cgrid li{margin-bottom:12px}
+.cgrid li b{font-weight:500}
+.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);margin:10px 0 clamp(36px,5vw,60px)}
+.gal figure{margin:0}
+.gal figure.wide{grid-column:1/-1}
+.gal img{width:100%;height:auto;background:var(--panel)}
+.gal figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.ph{font-size:14px;color:var(--soft)}
+.bars{display:grid;gap:12px;max-width:720px;margin:6px 0 18px}
+.chart{max-width:820px;margin:0 0 10px}
+.chead b{display:block;font:700 clamp(56px,7vw,96px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em}
+.chead span{display:block;color:var(--soft);font-size:15px;margin-top:10px}
+.cols,.yrs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(10px,2vw,22px)}
+.cols{height:330px;margin-top:30px;border-bottom:1px solid var(--soft)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;height:100%}
+.col i{display:block;width:100%;background:var(--dim);border-radius:8px 8px 0 0}
+.col.on i{background:var(--ink)}
+.col .v{font:600 clamp(18px,2.1vw,28px)/1 "Inter Tight",sans-serif;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.col em{font-style:normal;font-size:13px;line-height:1;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 9px;align-self:flex-start;white-space:nowrap}
+.col em.z{color:var(--soft)}
+.yrs{margin:10px 0 4px}
+.yrs span{color:var(--soft);font-size:14px}
+.bar{display:grid;grid-template-columns:4.5em minmax(0,1fr) 6.5em;gap:14px;align-items:center;font-size:15px}
+.bar i{display:block;height:24px;background:var(--ink)}
+.bar i.dim{background:var(--dim)}
+.bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;max-width:760px;font-size:15px}
+td,th{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:400;color:var(--soft)}
+td.n{white-space:nowrap}
+.note{font-size:14px;color:var(--soft)}
+.next{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid var(--line);padding-top:26px;margin-top:20px}
+.next a{font:600 clamp(24px,3vw,40px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;text-decoration:none;min-height:44px}
+.next small{display:block;font:400 14px Inter;color:var(--soft);letter-spacing:0}
+.about-top{padding-top:clamp(40px,6vw,80px)}
+.about-head{display:grid;grid-template-columns:auto minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.about-head h1{font:700 clamp(48px,8vw,120px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0}
+.about-head p{margin:0;color:var(--soft);font-size:17px}
+.about-head .me{width:clamp(110px,11vw,160px);aspect-ratio:3/4;object-fit:cover;object-position:50% 25%;filter:grayscale(1) contrast(1.05);align-self:end}
+.theme{display:flex;gap:8px;margin:0 0 18px}
+.theme button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+.theme button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);padding:7px 14px;font-size:15px;border-radius:999px;margin:0}
+h2.sum{margin:clamp(40px,5vw,64px) 0 8px!important}
+.job{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(16px,4vw,64px);border-top:1px solid var(--line);padding:24px 0}
+.job .when{color:var(--soft);font-size:15px;white-space:nowrap}
+.job h3{font:600 20px "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0 0 2px}
+.job .org{margin:0 0 10px;color:var(--soft)}
+.job ul{margin:0;padding-left:20px;max-width:68ch}
+.case .brands{margin:clamp(40px,5vw,64px) 0 0}
+.cgrid p b{font-weight:500}
+.case .brands ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 20px}
+.case .brands li{font-size:clamp(22px,2.4vw,32px);padding-right:0}
+.case .brands li::after{content:none}
+.case .brands li small{display:block;font:400 14px Inter;color:var(--soft);letter-spacing:0;margin-top:4px}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 28px}
+.kpis div{padding:22px 18px 22px 0}
+.kpis div+div{padding-left:18px;border-left:1px solid var(--line)}
+.kpis b{display:block;font:700 clamp(36px,4.4vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.kpis span{display:block;margin-top:10px;color:var(--soft);font-size:15px;max-width:26ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;margin:clamp(40px,5vw,72px) 0}
+.split figure{margin:0}
+.split img{width:100%;height:auto;filter:grayscale(1) contrast(1.05)}
+.split.rev img{filter:none}
+.split h2,.sh{font:600 clamp(24px,2.6vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.split p{margin:0 0 18px;max-width:60ch}
+.split figcaption,.full figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+.split .quote{font:500 clamp(20px,2.2vw,28px)/1.35 "Inter Tight",sans-serif;letter-spacing:-.01em}
+.sh{border-top:1px solid var(--line);padding-top:22px;margin-top:clamp(40px,5vw,64px);margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.steps div{border:1px solid var(--line);padding:20px 18px;background:var(--panel)}
+.steps span{color:var(--soft);font-size:14px;font-variant-numeric:tabular-nums}
+.steps h3{font:600 19px/1.2 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:10px 0 8px}
+.steps p{margin:0;color:var(--soft);font-size:15px}
+.full{margin:clamp(40px,5vw,72px) 0 0}
+.full img{width:100%;height:auto}
+.meters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.meters>div{border:1px solid var(--line);padding:22px}
+.meters h3{font:600 20px "Inter Tight",sans-serif;margin:0 0 4px}
+.meters p{margin:0 0 16px;color:var(--soft);font-size:15px}
+.meters .m{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin-bottom:12px}
+.meters .m i{display:block;height:100%;background:var(--ink);border-radius:5px}
+.meters b{font-weight:500}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis div:nth-child(3){border-left:0;padding-left:0}.split{grid-template-columns:minmax(0,1fr)}.meters{grid-template-columns:minmax(0,1fr)}.about-head{grid-template-columns:auto minmax(0,1fr)}.about-head p{grid-column:1/-1}.hrow{grid-template-columns:repeat(2,minmax(0,1fr))}.hrow>div{border-left:0!important;padding-left:0!important}.htop{grid-template-columns:minmax(0,1fr)}.htop .stmt{justify-self:start}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div{border-right:0;padding-left:0;padding-bottom:20px}.lead{grid-template-columns:minmax(0,1fr)}.ficha{grid-template-columns:repeat(2,minmax(0,1fr))}.menu{grid-template-columns:minmax(0,1fr);align-content:start}.about-head{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:minmax(0,1fr)}.kpis div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.case .brands ul{grid-template-columns:repeat(2,minmax(0,1fr))}.work{grid-template-columns:minmax(0,1fr)}.card:nth-child(2n){margin-top:0}.cgrid,.job{grid-template-columns:minmax(0,1fr);gap:8px}.gal{grid-template-columns:minmax(0,1fr)}.hrow{grid-template-columns:minmax(0,1fr)}.bar{grid-template-columns:3.4em minmax(0,1fr) 5.8em;font-size:14px}.name{font-size:clamp(54px,17vw,120px)}}
+
+[hidden]{display:none!important}
+.edbar{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#1c1c1e;border:1px solid #3a3a3c;padding:8px;border-radius:28px;font-size:14px;max-width:calc(100vw - 32px)}
+.edbar button,#edctl button{background:var(--ink);color:var(--bg);border:0;border-radius:999px;min-height:40px;padding:0 16px;font:500 14px Inter,sans-serif;cursor:pointer}
+.edbar button.ghost{background:transparent;color:var(--ink);border:1px solid #3a3a3c}
+#edmsg{color:var(--soft);padding:0 8px}
+#edctl{position:absolute;z-index:55;display:flex;gap:4px}
+#edctl button{min-width:40px;padding:0}
+#edctl button[data-a=del]{background:#e5534b;color:#fff}
+body.editing [contenteditable]{outline:1px dashed #5a5a5c;outline-offset:3px;cursor:text}
+body.editing [contenteditable]:focus{outline:1px solid var(--ink)}
+.ed-hl{box-shadow:0 0 0 1px #9a9a9a}
+
+.kpis{grid-template-columns:none!important;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.steps svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:18px}
+.shift{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,4vw,64px);align-items:center;border:1px solid var(--line);padding:clamp(22px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.shift h2{font:600 clamp(24px,2.6vw,34px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.shift p{margin:0;color:var(--soft)}
+.sbars{display:grid;gap:16px}
+.sbars>div{display:grid;grid-template-columns:3.2em minmax(0,1fr) 3.6em;gap:14px;align-items:center}
+.sbars span{color:var(--soft);font-size:15px}
+.sb{height:34px;background:var(--line);border-radius:6px;overflow:hidden}
+.sb i{display:block;height:100%;background:var(--ink)}
+.sbars b{font:600 22px "Inter Tight",sans-serif;text-align:right}
+.resg{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.rcards{display:grid;gap:12px}
+.rcards div{border:1px solid var(--line);padding:18px 20px}
+.rcards b{display:block;font:700 clamp(30px,3.2vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em}
+.rcards span{display:block;margin-top:6px;color:var(--soft);font-size:15px}
+@media(max-width:1100px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:900px){.shift,.resg{grid-template-columns:minmax(0,1fr)}.kpis{grid-auto-flow:row}}
+@media(max-width:640px){.steps{grid-template-columns:minmax(0,1fr)!important}}
+
+.rlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.rlist>div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line)}
+.rlist b{font:700 clamp(32px,3.4vw,48px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.rlist h3{font:600 18px/1.3 "Inter Tight",sans-serif;margin:0 0 4px}
+.rlist p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:900px){.rlist{grid-template-columns:minmax(0,1fr)}}
+.tgl{background:none;border:1px solid var(--line);color:inherit;border-radius:999px;min-height:36px;padding:0 14px;font:500 13px Inter,sans-serif;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tgl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hdr-r{display:flex;align-items:center;gap:16px}
+
+.chero.dim img.art{filter:grayscale(1) brightness(.3) contrast(1.1)}
+.fam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fam div{border:1px solid var(--line);padding:22px 20px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;background:var(--panel)}
+.fam span{font:600 clamp(18px,1.8vw,24px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.015em}
+.fam small{color:var(--soft);font-size:14px;margin-top:14px}
+.famnote{color:var(--soft);max-width:72ch;margin:16px 0 0}
+.evnums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-block:1px solid var(--line)}
+.evnums div{padding:20px 16px 20px 0}
+.evnums div+div{padding-left:16px;border-left:1px solid var(--line)}
+.evnums b{display:block;font:700 clamp(34px,4vw,56px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.evnums span{color:var(--soft);font-size:15px}
+@media(max-width:900px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}.evnums{grid-template-columns:repeat(3,minmax(0,1fr))}.evnums div:nth-child(4){border-left:0;padding-left:0}}
+@media(max-width:640px){.evnums{grid-template-columns:repeat(2,minmax(0,1fr))}.evnums div{border-left:0!important;padding-left:0!important}}
+
+.split.sm{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.split.sm img,.famwrap img{filter:none}
+.famwrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.famwrap .fam{grid-template-columns:repeat(2,minmax(0,1fr))}
+.famwrap figure{margin:0}
+.famwrap img{width:100%;height:auto;display:block}
+.famwrap figcaption{font-size:14px;color:var(--soft);margin-top:8px}
+@media(max-width:900px){.famwrap,.split.sm{grid-template-columns:minmax(0,1fr)}}
+
+.ab-hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.ab-photo{margin:0}
+.ab-photo img{width:100%;max-width:440px;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;filter:grayscale(1) contrast(1.05);display:block}
+.ab-txt .cat{color:var(--soft);margin:0 0 8px;font-size:15px}
+.ab-txt h1{font:700 clamp(52px,7.5vw,112px)/.9 "Inter Tight",sans-serif;letter-spacing:-.05em;margin:0}
+.ab-role{font:500 clamp(18px,1.7vw,22px)/1.35 "Inter Tight",sans-serif;margin:16px 0 18px}
+.ab-bio{color:var(--soft);font-size:17px;max-width:58ch;margin:0 0 26px}
+.ab-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0 0 24px}
+.ab-facts div{padding:16px 12px 16px 0}
+.ab-facts div+div{padding-left:16px;border-left:1px solid var(--line)}
+.ab-facts dt{color:var(--soft);font-size:14px}
+.ab-facts dd{margin:4px 0 0;font:600 clamp(20px,2vw,28px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.02em}
+.ab-ctas{display:flex;flex-wrap:wrap;gap:10px}.ab-cta.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink)}.ab-cta.ghost:hover{background:var(--ink);color:var(--bg)}
+.ab-cta{display:inline-flex;cursor:pointer;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+.ab-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.ab-grid .sh{margin-top:0}
+.edu{display:grid;gap:12px}
+.edu div{border:1px solid var(--line);padding:18px 20px;background:var(--panel)}
+.edu b{display:block;font:600 18px/1.3 "Inter Tight",sans-serif}
+.edu span{color:var(--soft);font-size:15px}
+.crs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.crs li{display:flex;flex-direction:column;gap:6px;padding:22px 22px 20px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:170px}
+.crs .cy{font:600 13px/1 "Inter Tight",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.crs b{font:600 19px/1.25 "Inter Tight",sans-serif;margin-top:10px;flex:1}
+.crs .co{color:var(--soft);font-size:14px}
+.crs em{font-style:normal;font-size:12px;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--soft)}
+.crs li:first-child .cy{color:var(--ink)}
+@media(max-width:900px){.crs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.crs{grid-template-columns:minmax(0,1fr)}.crs li{min-height:0}}
+.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl>li{position:relative;display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:4px clamp(16px,3vw,48px);padding:0 0 30px}
+.tl>li::before{content:"";position:absolute;left:-27px;top:7px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1.5px solid var(--soft)}
+.tl>li.now::before{background:var(--ink);border-color:var(--ink)}
+.tl .when{color:var(--soft);font-size:15px;grid-row:1/4}
+.tl h3{font:600 20px/1.25 "Inter Tight",sans-serif;letter-spacing:-.01em;margin:0}
+.tl .org{margin:2px 0 8px;color:var(--soft)}
+.tl ul{margin:0;padding-left:18px;max-width:68ch}
+.tl ul li{margin-bottom:4px}
+@media(max-width:900px){.ab-hero,.ab-grid{grid-template-columns:minmax(0,1fr)}.ab-photo img{max-width:320px}}
+@media(max-width:640px){.tl>li{grid-template-columns:minmax(0,1fr)}.tl .when{grid-row:auto}.ab-facts{grid-template-columns:minmax(0,1fr)}.ab-facts div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+@media(max-width:480px){.logo span{display:none}.tgl{padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.thumb img{transition:none}.menu{transition:none}}
+</style>
+</head>
+<body>
+<script>try{var t=localStorage.getItem("jv-site");if(t==="light")document.documentElement.dataset.site="light"}catch(e){}</script>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio">Joyce Vilar <span>Design Lead</span></a>
+  <div class="hdr-r"><button class="tgl" id="tgl" type="button" aria-label="Alternar fundo claro ou escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 7a5 5 0 0 0 0 10z" fill="currentColor"/></svg><span id="tgltxt">Fundo claro</span></button><button class="mbtn" id="mopen" aria-expanded="false" aria-controls="menu">Menu <i><b></b><b></b></i></button></div>
+</div></header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <button class="close" id="mclose">Fechar ✕</button>
+  <ol>
+    <li><a href="#feira"><small>01</small>Feira do Empreendedor</a></li>
+    <li><a href="#deskfy"><small>02</small>Melhoria na operação</a></li>
+    <li><a href="#nucleo"><small>03</small>Gestão do núcleo</a></li>
+    <li><a href="#delas"><small>04</small>Sebrae Delas</a></li>
+    <li><a href="#sobre-mim"><small>05</small>Sobre mim</a></li>
+    <li><a href="#contato"><small>06</small>Contato</a></li>
+  </ol>
+  <aside><div class="theme" role="group" aria-label="Fundo do site"><button type="button" data-t="dark">Fundo escuro</button><button type="button" data-t="light">Fundo claro</button></div><p>Design Lead no Sebrae/PR. Marca, gestão de projetos, operações e processos.</p><p><a href="https://www.linkedin.com/in/joyce-vilar-7690b4132/">LinkedIn</a></p></aside>
+</nav>
+
+<main>
+<div class="home">
+  <section class="hero"><div class="wrap">
+    <div class="htop"><h1 class="name">Joyce<br>Vilar</h1><p class="stmt">Lidero a operação criativa do Sebrae/PR, estruturando marca, processos e ferramentas para que uma equipe pequena atenda um estado inteiro.</p></div>
+    <dl class="hrow">
+      <div><dt>Hoje</dt><dd>Líder de Operações Criativas e Projetos, Sebrae/PR</dd></div>
+      <div><dt>Formação</dt><dd>Design Gráfico (UNICURITIBA) e MBA em Liderança, Inovação e Gestão 4.0 (PUCRS)</dd></div>
+      <div><dt>Foco</dt><dd>Design lead, gestão de projetos, operações e processos</dd></div>
+      <div><dt>Trajetória</dt><dd>Mais de 10 anos em design, e 5 anos atuando na liderança de times criativos</dd></div>
+      <div><dt>Base</dt><dd>Curitiba, Paraná</dd></div>
+    </dl>
+  </div></section>
+
+  <section class="wrap" id="trabalhos" aria-label="Cases selecionados">
+    <div class="shead"><h2>Cases selecionados</h2><span>04</span></div>
+    <div class="work" id="work"></div>
+  </section>
+
+  <section class="wrap" id="sobre" aria-label="Números">
+    <div class="shead"><h2>Em números</h2><span>2022–2026</span></div>
+    <div class="nums">
+      <div><b>+107%</b><span>de economia com produção interna e autosserviço, de 2022 para 2025</span></div>
+      <div><b>3,4x</b><span>mais peças feitas pelas regionais no UMC Online desde 2022</span></div>
+      <div><b>4,6x</b><span>crescimento da Feira do Empreendedor em 4 edições</span></div>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="Como eu lidero">
+    <div class="shead"><h2>Como eu lidero</h2><a href="#sobre-mim">Sobre mim e currículo →</a></div>
+    <div class="lead">
+      <div><h3>Medir para decidir</h3><p>Todo job do núcleo é registrado por tipo, unidade, designer e valor. Os números orientam a distribuição e defendem o núcleo.</p></div>
+      <div><h3>Sistemas antes de peças</h3><p>Marcas e templates com regras claras deixam mais gente produzir dentro da marca. Meu papel é garantir que o sistema se sustente sem mim.</p></div>
+    </div>
+    <div class="brands"><p>Marcas com que já trabalhei</p><ul><li>Sebrae<small>Sebrae/PR, desde 2018</small></li><li>Lumicenter<small>Grupo Lumicenter, 2016–2018</small></li><li>Eudora<small>pela agência Modern, 2013</small></li><li>GVT<small>pela agência Modern, 2013</small></li><li>Maple Bear<small>pela MKT drops, 2015–2016</small></li><li>Onodera<small>pela MKT drops, 2015–2016</small></li><li>Lavasecco<small>pela MKT drops, 2015–2016</small></li><li>Enaex<small>freela pela agência Bronx</small></li></ul></div>
+  </section>
+</div>
+
+<div id="cases"><article class="case" id="case-sobre-mim">
+ <div class="wrap about-top">
+  <div class="ab-hero">
+   <figure class="ab-photo"><img src="img/joyce.jpg" alt="Retrato de Joyce Vilar"></figure>
+   <div class="ab-txt">
+    <p class="cat">Sobre mim</p>
+    <h1>Joyce Vilar</h1>
+    <p class="ab-role">Design Lead · Líder de Operações Criativas e Projetos no Sebrae/PR</p>
+    <p class="ab-bio">Mais de 10 anos em design, de agências de publicidade à liderança da operação criativa do Sebrae/PR, onde estou desde 2018. Trabalho com processos, indicadores, implantação de ferramentas, branding e integração entre áreas.</p>
+    <dl class="ab-facts"><div><dt>Em design</dt><dd>10+ anos</dd></div><div><dt>Liderando times</dt><dd>5 anos</dd></div><div><dt>Base</dt><dd>Curitiba, PR</dd></div></dl>
+    <div class="ab-ctas"><a class="ab-cta" href="https://www.linkedin.com/in/joyce-vilar-7690b4132/">Ver LinkedIn →</a><a class="ab-cta ghost" id="cvdl" href="cv.pdf" download="Joyce-Vilar-CV.pdf">Baixar currículo ↓</a></div>
+   </div>
+  </div>
+  <div class="ab-grid">
+   <section><h2 class="sh">Competências</h2><ul class="chips"><li>Liderança de equipes</li><li>Gestão de design</li><li>Estratégia de marca</li><li>Gestão de operações</li><li>Análise de dados e indicadores</li><li>Gestão de projetos e OKRs</li><li>Gestão de fornecedores</li><li>Implantação de ferramentas</li><li>Gestão de stakeholders</li><li>Adobe Illustrator</li><li>Design de embalagens</li></ul></section>
+   <section><h2 class="sh">Formação</h2><div class="edu"><div><b>MBA em Liderança, Inovação e Gestão 4.0</b><span>PUCRS</span></div><div><b>Graduação em Design Gráfico</b><span>UNICURITIBA</span></div></div></section>
+  </div>
+  <h2 class="sh">Cursos complementares</h2><ol class="crs"><li><span class="cy">jul. 2026</span><b>Lean Seis Sigma White Belt</b><span class="co">FM2S</span><em>Processos</em></li><li><span class="cy">set. 2024</span><b>Fundamentos da análise de dados</b><span class="co">DataSchool</span><em>Dados</em></li><li><span class="cy">mai. 2024</span><b>Inteligência Artificial</b><span class="co">Escola Conquer</span><em>Inovação</em></li><li><span class="cy">abr. 2024</span><b>Sonar, Programa Avançado de Desenvolvimento de Liderança</b><span class="co">Sebrae/PR</span><em>Liderança</em></li><li><span class="cy">jan. 2024</span><b>Sucessão e formação de novos líderes</b><span class="co">Sebrae</span><em>Liderança</em></li><li><span class="cy">jan. 2024</span><b>Feedback e Feedforward</b><span class="co">Sebrae</span><em>Pessoas</em></li></ol>
+  <h2 class="sh">Experiência</h2>
+  <ol class="tl"><li class="now"><span class="when">jul. 2021 – hoje</span><h3>Líder de Operações Criativas e Projetos</h3><p class="org">Sebrae/PR · Curitiba</p><ul><li>Liderança e desenvolvimento da equipe de criação.</li><li>Planejamento da capacidade operacional e distribuição de demandas.</li><li>Estruturação de indicadores de desempenho e acompanhamento de resultados.</li><li>Gestão de projetos multidisciplinares com marketing, comunicação e relacionamento institucional.</li><li>Melhorias de processo voltadas à eficiência operacional e gestão de stakeholders internos e externos.</li></ul></li><li class=""><span class="when">jul. 2020 – jul. 2023</span><h3>Designer Sênior · Design Ops, Processos e Eficiência</h3><p class="org">Sebrae/PR</p><ul><li>Implantação de plataforma de design.</li><li>Organização de biblioteca e templates.</li><li>Estruturação de fluxos entre áreas e melhoria da experiência dos usuários internos.</li></ul></li><li class=""><span class="when">jul. 2018 – jul. 2020</span><h3>Designer Gráfica · Branding e Comunicação Visual</h3><p class="org">Sebrae/PR</p><ul><li>Peças institucionais, digitais e impressas.</li><li>Comunicação visual para eventos e comunicação interna.</li></ul></li><li class=""><span class="when">nov. 2016 – jun. 2018</span><h3>Designer Gráfica · Comunicação Multicanal e Branding</h3><p class="org">Grupo Lumicenter Lighting</p><ul><li>Comunicação de múltiplas marcas do grupo, integrada entre marketing, produto e trade.</li><li>Campanhas multicanal, catálogos, apresentações, embalagens e manuais técnicos.</li><li>Estandes de feiras, websites, manuais de marca e endomarketing.</li></ul></li><li class=""><span class="when">abr. 2015 – mai. 2016</span><h3>Designer Gráfica</h3><p class="org">MKT drops · Curitiba</p><ul><li>Redes sociais, e-mail marketing, outdoors, folders e banners para Lavasecco, Maple Bear, Onodera e outras marcas.</li></ul></li><li class=""><span class="when">mai. – dez. 2013</span><h3>Diretora de Arte Júnior</h3><p class="org">Modern · Curitiba</p><ul><li>Peças digitais de e-commerce, redes sociais e e-mail marketing para a Eudora, do Grupo Boticário.</li><li>Design editorial de manuais de uso da marca GVT.</li></ul></li></ol>
+  <div class="brands"><p>Marcas com que já trabalhei</p><ul><li>Sebrae<small>Sebrae/PR, desde 2018</small></li><li>Lumicenter<small>Grupo Lumicenter, 2016–2018</small></li><li>Eudora<small>pela agência Modern, 2013</small></li><li>GVT<small>pela agência Modern, 2013</small></li><li>Maple Bear<small>pela MKT drops, 2015–2016</small></li><li>Onodera<small>pela MKT drops, 2015–2016</small></li><li>Lavasecco<small>pela MKT drops, 2015–2016</small></li><li>Enaex<small>freela pela agência Bronx</small></li></ul></div>
+  <div class="next"><a href="#inicio"><small>Voltar</small>Início</a><a href="#feira" style="text-align:right"><small>Ver os cases</small>Feira do Empreendedor →</a></div>
+ </div>
+</article>
+</div>
+
+<section class="wrap contact" id="contato"><p>Aberta a oportunidades de liderança em design.</p><a class="big" href="https://www.linkedin.com/in/joyce-vilar-7690b4132/">Vamos conversar →</a></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Joyce Vilar</span><span>Curitiba, Paraná</span></div></footer>
+<script>
+{
+const CASES=[
+ {id:'feira',img:'img/fe26-portico.jpg',hero:'img/fe26-crachas.jpg',gal:[['img/fe23-antiga.jpg','Antes: marca com cores e angulação fora do brandbook'],['img/fe23-marca.jpg','Depois: a nova marca, com a rosa dos ventos redesenhada (2023)'],['img/fe23-cartaz.jpg','Cartaz de divulgação, 2023'],['img/fe24-pecas.jpg','Peças com o KV 2024'],['img/fe24-ambientacao.jpg','Ambientação do evento, 2024',1],['img/fe26-painel.jpg','Painel de credenciamento, Curitiba 2026',1],['img/fe26-sebrae.jpg','Espaço Sebrae com a rosa dos ventos aplicada, 2026'],['img/fe26-portico.jpg','Pórtico do espaço Sebrae, 2026'],['img/fe26-pavilhao.jpg','Pavilhão no dia de abertura, 2026',1],['img/fe26-crachas.jpg','Credenciais em kraft e cordões com o grafismo da marca, 2026'],['img/fe26-credenciamento.jpg','Autocredenciamento com o painel “Faça sua inscrição aqui”, 2026']],cat:'Marca e escala',name:'Feira do Empreendedor',line:'De redesign de marca a 2.100 peças por edição, sem agência.',dek:'Uma marca aprovada pelo Sebrae Nacional e uma operação que cresceu 4,6x em quatro edições.',art:'feira',light:false,
+  sum:'Em quatro edições, a Feira do Empreendedor saiu de uma marca fora do padrão para uma identidade aprovada pelo Sebrae Nacional. A produção interna passou de 454 para cerca de 2.100 peças por edição, sem agência.',
+  ficha:[['Período','2023 a 2026'],['Papel','Design Lead: criação em 2023–24, direção a partir de 2025']],
+  ctx:'A Feira é o maior evento de empreendedorismo do Paraná. Em 2023, a marca usava cores e angulação fora do brandbook Sebrae, e a assinatura era aplicada de forma poluída. Cada edição pedia centenas de peças em poucas semanas.',
+  papel:'Em 2023 liderei o redesign da marca e o manual. Em 2024 conduzi a evolução do KV com a equipe. Em 2025 e 2026 passei para a direção: rumo da identidade, estrutura do processo e distribuição da execução no núcleo.',
+  desafio:'Criar uma marca que respeitasse o brandbook e tivesse força própria. Depois, escalar de uma para três cidades por edição sem perder consistência e sem aumentar a equipe.',
+  fiz:['<b>Nova marca (2023).</b> Redesenhei a rosa dos ventos como símbolo do norte que o Sebrae dá ao pequeno negócio, alinhei cores e angulação ao brandbook e criei o manual de marca.','<b>Aprovação em quatro níveis:</b> gerência estadual, diretoria estadual, Marketing do Sebrae Nacional e lançamento para todas as UFs.','<b>Evolução do KV (2024).</b> Criei reuniões com grupos multidisciplinares que comunicavam a Feira, defini as diretrizes e, em conjunto com o meu time, criamos a evolução do KV, aprovada pelo núcleo organizador da Feira e pela diretoria.','<b>Escala (2025–2026).</b> Três cidades por edição: Curitiba, Cascavel e Maringá em 2025; Curitiba, Londrina e Pato Branco em 2026. O núcleo executa ambientação, comunicação e manual; dirigi o projeto cuidando de prazos apertados e distribuindo as demandas, além de ajudar em itens pontuais e estratégicos da criação do evento.'],
+  bars:{title:'Peças produzidas internamente por edição',unit:'peças',rows:[['2023',454],['2024',959],['2025',1640],['2026',2100]],note:'Crescimento sobre a edição anterior. 2025 e 2026 são aproximados, a partir do follow de atividades.'},
+  res:['Marca nacionalizada pelo Sebrae Nacional em 2023.','Produção 4,6x maior em quatro edições, com a mesma equipe.','Em 2026 o manual da edição foi feito pela equipe: o sistema anda sem depender de mim.'],
+  apr:'Uma marca forte reduz o trabalho de cada peça. Quanto mais clara a regra, mais gente produz dentro dela, e meu papel passou de desenhar a garantir que o sistema se sustente.'},
+ {id:'deskfy',bg:['#1b2333','#3b4a66','#8c9bb8'],hero:'img/dk-wall.jpg',gal:[['img/dk-premio-mac.jpg','Deskfy Awards 2026: o Sebrae/PR reconhecido como o cliente com maior evolução na plataforma',1]],cat:'Deskfy',name:'Melhoria na operação',line:'Do repositório à plataforma: 3,4x mais peças feitas pelas regionais.',dek:'Como troquei e fiz evoluir a ferramenta de autosserviço de design do Sebrae/PR.',art:'deskfy',light:false,
+  sum:'Em 2026, o Sebrae/PR foi premiado no Deskfy Awards como o cliente com maior evolução na plataforma. Troquei a ferramenta interna de autosserviço de design por uma plataforma de mercado e a fiz evoluir em três anos. O uso passou de 3.776 para 12.772 peças de comunicação por ano, e a economia anual com a ferramenta cresceu 353%.',
+  ficha:[['Período','2023 a 2026'],['Papel','Gestora do projeto']],
+  ctx:'Temos um sistema que permite a criação de peças a partir de templates da marca, para comunicar sem precisar do marketing. A versão antiga, feita pela fábrica de software interna, não acompanhava os pedidos dos usuários: cada melhoria era cara, demorada ou inviável.',
+  papel:'Conduzi o projeto de implantação em 2023, expansão em 2024 e maturidade em 2025. Defini requisitos, escolhi a plataforma, negociei o contrato, organizei migração e treinamentos e acompanhei os indicadores de uso.',
+  desafio:'Dar autonomia a quem não é designer sem perder o controle da marca, dentro das regras de compra de uma instituição (licitação ou compra direta com ressalvas).',
+  fiz:['<b>Requisitos com quem usa.</b> Levantei 15 requisitos: edição em tempo real, permissões por grupo, aprovação pelos administradores, recorte de imagem nas formas do brandbook, fontes da marca, pastas e relatórios.','<b>Escolha da plataforma.</b> Avaliei várias opções de mercado, entendendo e negociando com cada possível fornecedor.','<b>Implantação.</b> Compra, migração, lançamento e treinamento.','<b>Expansão (2024).</b> De 40 para 100 usuários, distribuídos pelos territórios das regionais, com plano de comunicação, vídeo tutorial e pesquisa de satisfação.'],
+  bars:{title:'Peças criadas pelas regionais no UMC Online por ano',unit:'peças',rows:[['2022',3776],['2023',8086],['2024',11197],['2025',12772]],note:'Crescimento sobre o ano anterior. O Deskfy entrou em junho de 2023.'},
+  res:['Deskfy Awards 2026: cliente com maior evolução na plataforma.','Economia anual com a ferramenta 4,5x maior de 2022 para 2025 (+353%).','Em 5 meses de uso, a produção na ferramenta dobrou em relação a 2022.','Peças por mês: de cerca de 300 para 800.','Templates disponíveis: de 99 no lançamento para 288 em outubro de 2023.','100% das regionais ouvidas preferiram a nova ferramenta.'],
+  apr:'Mais material não significa mais uso. Os saltos vieram de ouvir o usuário, limpar o acervo e organizar pelo que o consultor precisa fazer. Proteger a marca também é escolher o que não oferecer.'},
+ {id:'nucleo',hero:'img/nc-wall.jpg',bg:['#1c1a19','#4a4440','#a39a90'],cat:'Liderança de equipe',name:'Gestão do núcleo de criação',line:'Uma equipe que responde a pedidos virou uma operação medida.',dek:'Indicadores, rituais e fornecedores: +31% de produção com a mesma equipe.',art:'nucleo',light:false,
+  sum:'Transformei um núcleo que respondia a pedidos em uma operação medida.',
+  ficha:[['Período','2021 até hoje'],['Papel','Líder de Operações Criativas e Projetos'],['Equipe','6 designers']],
+  ctx:'O núcleo atende o Sebrae/PR inteiro: eventos, campanhas, comunicação interna, escritórios e materiais das regionais. A demanda cresce todo ano, a equipe não. Parte do trabalho vai para um fornecedor contratado por licitação, que não pode ser trocado a qualquer momento.',
+  papel:'Lidero a equipe, distribuo as demandas pela capacidade de cada pessoa, defino e acompanho os indicadores e respondo pelos resultados à gerência e à diretoria. Também faço a gestão do contrato de design com a empresa licitada e atuo diretamente na produção de peças e na condução de projetos.',
+  desafio:'Provar o valor do núcleo em números, entregar mais sem aumentar a equipe e melhorar a qualidade de um fornecedor que não podia ser substituído.',
+  fiz:['<b>Follow mensal.</b> Cada entrega é registrada por job, tipo de peça, unidade, designer e classificação (criação, adaptação ou alteração), com o valor pela tabela da ATA.','<b>Indicadores com meta.</b> Produtividade (15 mil peças em 2025), economia com produção interna e autosserviço, agilidade de aprovação (8 horas) e aprovação de artes de parceiros (80 no ano).','<b>Rituais.</b> Report mensal para a diretoria, reunião mensal com a UMC, comparativo semestral e um resumo semestral para os usuários do UMC Online.','<b>Distribuição por dados.</b> Minha participação nas peças do núcleo caiu de 20% em 2023 para 6,5% em 2025, enquanto a produção crescia.','<b>Fornecedor de licitação.</b> Os problemas começavam antes da execução: briefings incompletos e etapas sem dono. Tornei obrigatórias as etapas de briefing, copy e conceito e formalizei os papéis. Conduzi também a transição de ATA em 2025.'],
+  table:[['Produção do núcleo','4.483 peças (2023) → 5.868 (2025)'],['Economia total, núcleo e UMC Online','+107% de 2022 para 2025'],['Economia do núcleo','+55% de 2023 para 2025'],['Meta de produtividade 2025','14.945 de 15.000 peças já em setembro'],['Tempo médio de aprovação','cerca de 1h40 (meta: 8h)'],['Artes de parceiros aprovadas','197 (meta: 80)'],['Peças que voltaram para alteração','23,5% (2025) → 13% (2026)']],
+  res:[],
+  apr:'O que não é medido vira opinião. Ter os números do núcleo mudou a conversa com a diretoria: deixamos de pedir recursos e passamos a mostrar retorno.'},
+ {id:'delas',img:'img/delas-1.jpg',hero:'img/delas-1.jpg',gal:[['img/delas-1.jpg','Caravana Sebrae Delas: palco, espaço Sebrae Delas e feira de expositoras',1]],cat:'Sistema de marca',name:'Sebrae Delas',line:'Um KV desdobrado em sistema para quatro produtos.',dek:'Família de produtos de empreendedorismo feminino: +247% de uso dos materiais.',art:'delas',light:true,
+  sum:'A partir do guia de identidade do Sebrae Delas, criei um sistema de marca único para quatro produtos de empreendedorismo feminino. Ele deu base a 16 templates editáveis, à nova identidade do Empodere-se e às 183 peças da Caravana Sebrae Delas.',
+  ficha:[['Período','2025 a 2026'],['Papel','Desdobramento do KV e criação de peças inteligentes para comunicação e ambientação do evento'],['Produtos','Sebrae Delas, Inteiras para Liderar, Empodere-se, Prêmio Mulher de Negócios']],
+  ctx:'Os produtos voltados a empreendedoras tinham visuais soltos. O diagnóstico de 2025 mostrou 58 peças no UMC Online, 281 downloads no ano e mais da metade do material parado. Faltava sistema e organização, não peças.',
+  papel:'A marca Sebrae Delas vem do Sebrae Nacional. Meu trabalho foi transformar o KV em um sistema para toda a família de produtos no Paraná, organizar o acervo e liderar a criação da Caravana.',
+  desafio:'Fazer quatro produtos parecerem da mesma família sem perder identidade própria, com materiais que consultoras sem formação em design consigam usar, e ambientar um grande evento para mulheres em 20 dias.',
+  fiz:['<b>Sistema de marca.</b> Paleta com Creme, Atlântico e Azul Sebrae nos fundos e tons secundários para cada produto; Vina Sans e Figtree em toda a família; o símbolo como padronagem. Muda a cor e o produto, a lógica continua.','<b>Nova marca no sistema.</b> Logo e KV do Empodere-se em 2026 e adaptação do Manual Delas Paraná.','<b>Curadoria no UMC Online.</b> Acervo organizado pela tarefa da consultora, não pelo formato, com nomes padronizados e 16 templates 100% editáveis.','<b>Caravana Sebrae Delas (24/08/2026).</b> KV do evento e coordenação de 54 demandas de 4 áreas: 183 peças em 20 dias, com pórtico, painel em L, instagramável, passarela, totens, telas para 3 palcos e guia da participante.'],
+  table:[['Uso dos materiais','+247% (111 downloads de 18/05 a 23/09/2026)'],['Produtos sob um sistema','4'],['Templates editáveis','16'],['Caravana Sebrae Delas','183 peças em 20 dias']],
+  res:[],
+  apr:'Um sistema vale mais que uma peça bonita. Com a regra clara, a equipe produz mais rápido, as regionais usam mais e o público reconhece a família de produtos do post ao evento.'}
+];
+
+
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fluid=(c,k)=>{seed=k.length*97+c[1].length*13+c[0].charCodeAt(2);const b=[];for(let i=0;i<7;i++){b.push(`<ellipse cx="${200+rnd()*1300}" cy="${100+rnd()*800}" rx="${220+rnd()*380}" ry="${120+rnd()*260}" fill="${c[1+(i%2)]}" fill-opacity="${.35+rnd()*.4}" transform="rotate(${Math.floor(rnd()*80-40)} 800 500)"/>`)}return `<svg class="art" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><filter id="bl${k}" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="90"/></filter><filter id="gr${k}"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter></defs><rect width="1600" height="1000" fill="${c[0]}"/><g filter="url(#bl${k})">${b.join('')}</g><rect width="1600" height="1000" filter="url(#gr${k})"/></svg>`};
+
+const pic=(src,k,fb)=>src?`<img class="art" src="${esc(src)}" alt="" loading="lazy">`:fb;
+const META={feira:['2023–2026','','img/fe26-crachas.jpg',null,'Feira do Empreendedor','Marca e escala'],deskfy:['2023–2025','','img/dk-premio.jpg',null,'Operação e processos eficientes','Deskfy'],nucleo:['2021 – hoje','','img/nc-cultura.jpg',null,'Gestão do núcleo de criação','Liderança de equipe'],delas:['2025–2026','','img/delas-3.jpg',null,'Sebrae Delas','Sistema de marca']};
+document.getElementById('work').innerHTML=CASES.map((c,i)=>{const m=META[c.id];return `<a class="card" href="#${c.id}"><div class="thumb">${m[2]?`<img src="${esc(m[2])}" alt="" loading="${i<2?'eager':'lazy'}">`:fluid(c.bg,'w'+i)+`<span class="big">${esc(m[3])}</span>`}</div><div class="meta"><span class="n">0${i+1}</span><h3>${esc(m[4])}</h3><span class="k">${esc(m[1])}</span><p>${esc(m[5])} · ${esc(m[0])}</p></div></a>`}).join('');
+const bars=b=>{const n=b.rows.length,m=Math.max(...b.rows.map(r=>r[1])),x=(b.rows[n-1][1]/b.rows[0][1]).toFixed(1).replace('.',',');return `<div class="chart"><div class="chead"><b>${x}x</b><span>${esc(b.title)}, de ${esc(b.rows[0][0])} para ${esc(b.rows[n-1][0])}</span></div><div class="cols">${b.rows.map((r,i)=>`<div class="col${i===n-1?' on':''}">${i?`<em>+${Math.round((r[1]/b.rows[i-1][1]-1)*100)}%</em>`:'<em class="z">base</em>'}<span class="v">${r[1].toLocaleString('pt-BR')}</span><i style="height:calc((100% - 74px) * ${(r[1]/m).toFixed(3)})" title="${esc(r[0])}: ${r[1].toLocaleString('pt-BR')} peças"></i></div>`).join('')}</div><div class="yrs">${b.rows.map(r=>`<span>${esc(r[0])}</span>`).join('')}</div><p class="note">${esc(b.note)}</p></div>`};
+const tbl=t=>`<table><tbody>${t.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>`;
+
+const nucleoHTML=(c,i,n)=>`<article class="case" id="case-${c.id}">
+ <div class="chero">${pic(c.hero,'c'+i,'')}<div class="in"><div class="wrap"><p class="cat">0${i+1} · ${esc(c.cat)}</p><h1>${esc(c.name)}</h1></div></div></div>
+ <div class="band"><div class="wrap">
+  <p class="sum">${esc(c.sum)}</p>
+  <div class="kpis">
+   <div><b>+31%</b><span>de produção com a mesma equipe, de 2023 para 2025</span></div>
+   <div><b>+107%</b><span>de economia com produção interna e autosserviço, de 2022 para 2025</span></div>
+   <div><b>−45%</b><span>de peças devolvidas para alteração: de 23,5% para 13%</span></div>
+  </div>
+  <dl class="ficha">${c.ficha.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+  <section class="split"><figure><img src="img/nc-joyce.jpg" alt="Joyce Vilar trabalhando" loading="lazy"></figure><div>
+   <h2>Meu papel</h2><p>${esc(c.papel)}</p>
+   <h2>O desafio</h2><p>${esc(c.ctx)}</p><p>${esc(c.desafio)}</p></div></section>
+  <h2 class="sh">O que eu fiz</h2>
+  <div class="steps">
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 26V14M12 26V8M19 26v-9M26 26V4"/></svg><span>01</span><h3>Medi tudo</h3><p>Criei o follow mensal: cada entrega registrada por job, tipo de peça, unidade, designer e classificação.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/></svg><span>02</span><h3>Defini metas</h3><p>Indicadores ligados ao objetivo de cuidar e fortalecer a marca Sebrae: produtividade, economia e agilidade.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="7" width="22" height="20" rx="2"/><path d="M5 13h22M11 4v6M21 4v6"/></svg><span>03</span><h3>Criei rituais</h3><p>Análises e comparativos mensais de acompanhamento, tanto com o time interno quanto com a empresa licitada.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="7" r="3"/><circle cx="7" cy="25" r="3"/><circle cx="25" cy="25" r="3"/><path d="M16 10v6M16 16l-8 6M16 16l8 6"/></svg><span>04</span><h3>Distribuí por dados</h3><p>O trabalho é redistribuído pela capacidade de cada pessoa, e a equipe ganhou autonomia enquanto a produção crescia.</p></div>
+  </div>
+  <section class="shift"><div><h2>Da execução à liderança</h2><p>Minha participação nas peças do núcleo caiu enquanto a produção total da equipe crescia 31%.</p></div>
+   <div class="sbars">
+    <div><span>2023</span><div class="sb"><i style="width:20%"></i></div><b>20%</b></div>
+    <div><span>2025</span><div class="sb"><i style="width:6.5%"></i></div><b>6,5%</b></div>
+    <p class="note">Parcela das peças do núcleo produzidas por mim, pelo follow de atividades.</p>
+   </div></section>
+  <h2 class="sh">Indicadores de 2025: meta e realizado</h2>
+  <div class="meters">
+   <div><h3>Produtividade</h3><p>Meta de 15.000 peças no ano, somando núcleo e plataforma Deskfy</p><div class="m"><i style="width:99.6%"></i></div><b>99,6% da meta até setembro</b></div>
+   <div><h3>Economia</h3><p>Meta anual de economia com produção interna e autosserviço</p><div class="m"><i style="width:93%"></i></div><b>93% da meta até setembro</b></div>
+  </div>
+  <h2 class="sh">Resultados</h2>
+  <div class="rlist">
+   <div><b>+31%</b><div><h3>Produção do núcleo</h3><p>De 4.483 peças em 2023 para 5.868 em 2025, com a mesma equipe</p></div></div>
+   <div><b>+107%</b><div><h3>Economia total, núcleo e UMC Online</h3><p>De 2022 para 2025</p></div></div>
+   <div><b>+55%</b><div><h3>Economia do núcleo</h3><p>De 2023 para 2025</p></div></div>
+   <div><b>99,6%</b><div><h3>Meta de produtividade de 2025</h3><p>14.945 de 15.000 peças já em setembro</p></div></div>
+  </div>
+  <section class="split rev"><div><h2>Aprendizado</h2><p class="quote">${esc(c.apr)}</p></div><figure><img src="img/nc-cultura.jpg" alt="Equipe do núcleo na ação de Dia do Amigo" loading="lazy"><figcaption>Cultura de time: a equipe na ação de Dia do Amigo #SeEntregarDeCoração</figcaption></figure></section>
+  <div class="next"><a href="#inicio"><small>Voltar</small>Todos os cases</a><a href="#${n.id}" style="text-align:right"><small>Próximo case</small>${esc(n.name)} →</a></div>
+ </div></div></article>`;
+
+const delasHTML=(c,i,n)=>`<article class="case" id="case-${c.id}">
+ <div class="chero dim">${pic(c.hero,'c'+i,'')}<div class="in"><div class="wrap"><p class="cat">0${i+1} · ${esc(c.cat)}</p><h1>${esc(c.name)}</h1></div></div></div>
+ <div class="band"><div class="wrap">
+  <p class="sum">${esc(c.sum)}</p>
+  <div class="kpis">
+   <div><b>183</b><span>peças para a Caravana Sebrae Delas, produzidas em 20 dias</span></div>
+   <div><b>16</b><span>templates 100% editáveis para as consultoras</span></div>
+   <div><b>4</b><span>produtos de empreendedorismo feminino em um só sistema</span></div>
+  </div>
+  <dl class="ficha">${c.ficha.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+  <section class="split sm"><figure><img src="img/delas-1.jpg" alt="Caravana Sebrae Delas vista de cima" loading="lazy"><figcaption>Caravana Sebrae Delas, Curitiba, 24/08/2026</figcaption></figure><div>
+   <h2>Meu papel</h2><p>${esc(c.papel)}</p>
+   <h2>O desafio</h2><p>${esc(c.ctx)}</p><p>${esc(c.desafio)}</p></div></section>
+  <h2 class="sh">Uma família, quatro produtos</h2>
+  <div class="famwrap"><div>
+  <div class="fam">
+   <div><span>Sebrae Delas</span><small>KV de origem</small></div>
+   <div><span>Inteiras para Liderar</span><small>liderança feminina</small></div>
+   <div><span>Empodere-se</span><small>nova marca em 2026</small></div>
+   <div><span>Prêmio Sebrae Mulher de Negócios</span><small>premiação</small></div>
+  </div>
+  <p class="famnote">Mesma paleta de fundos (Creme, Atlântico e Azul Sebrae), mesma tipografia (Vina Sans e Figtree) e o símbolo como padronagem. Muda a cor de apoio e o produto, a lógica continua.</p>
+  </div><figure><img src="img/delas-3.jpg" alt="Painel em L da Caravana com o sistema visual aplicado" loading="lazy"><figcaption>Painel em L da Caravana: o sistema aplicado a todos os produtos da família</figcaption></figure></div>
+  <h2 class="sh">O que eu fiz</h2>
+  <div class="steps">
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11" cy="11" r="6"/><circle cx="21" cy="11" r="6"/><circle cx="16" cy="20" r="6"/></svg><span>01</span><h3>Criei o sistema</h3><p>Paleta, tipografia e grafismo definidos a partir do guia do Sebrae Delas, valendo para toda a família.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l3.5 7.5L27 13l-5.5 5 1.5 8-7-4-7 4 1.5-8L5 13l7.5-1.5z"/></svg><span>02</span><h3>Nova marca no sistema</h3><p>Logo e KV do Empodere-se em 2026 e adaptação do Manual Delas Paraná.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1"/><rect x="18" y="5" width="9" height="9" rx="1"/><rect x="5" y="18" width="9" height="9" rx="1"/><rect x="18" y="18" width="9" height="9" rx="1"/></svg><span>03</span><h3>Curadoria no UMC Online</h3><p>Acervo organizado pela tarefa da consultora, com nomes padronizados e 16 templates editáveis.</p></div>
+   <div><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V9l11-5 11 5v18M5 27h22M12 27v-8h8v8"/></svg><span>04</span><h3>Caravana Sebrae Delas</h3><p>KV do evento e criação da ambientação em 20 dias.</p></div>
+  </div>
+  <h2 class="sh">Caravana Sebrae Delas · Curitiba, 24/08/2026</h2>
+  <div class="evnums"><div><b>183</b><span>peças</span></div><div><b>20</b><span>dias de produção</span></div><div><b>54</b><span>demandas</span></div><div><b>4</b><span>áreas atendidas</span></div><div><b>3</b><span>palcos com telas</span></div></div>
+  <p class="famnote">Pórtico, painel em L, instagramável, passarela, totens, telas para os palcos, guia da participante de 17 páginas, camisetas e o enxoval do Prêmio Sebrae Mulher de Negócios.</p>
+  <section class="split rev"><div><h2>Aprendizado</h2><p class="quote">${esc(c.apr)}</p></div><figure><img src="img/delas-2.jpg" alt="Mural interativo do Inteiras para Liderar" loading="lazy"><figcaption>Mural interativo “Reconheça a sua força”, do Inteiras para Liderar</figcaption></figure></section>
+  <div class="next"><a href="#inicio"><small>Voltar</small>Todos os cases</a><a href="#${n.id}" style="text-align:right"><small>Próximo case</small>${esc(n.name)} →</a></div>
+ </div></div></article>`;
+document.getElementById('cases').innerHTML=CASES.map((c,i)=>{const n=CASES[(i+1)%CASES.length];if(c.id==='nucleo')return nucleoHTML(c,i,n);if(c.id==='delas')return delasHTML(c,i,n);return `<article class="case" id="case-${c.id}">
+ <div class="chero">${pic(c.hero,'c'+i,fluid(c.bg||['#141414','#3a3a3a','#6a6a6a'],'c'+i))}<div class="in"><div class="wrap"><p class="cat">0${i+1} · ${esc(c.cat)}</p><h1>${esc(c.name)}</h1></div></div></div>
+ <div class="band"><div class="wrap">
+  <p class="sum">${esc(c.sum)}</p>
+  <dl class="ficha">${c.ficha.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>
+  <section class="cgrid"><h2>Contexto</h2><div><p>${esc(c.ctx)}</p></div></section>
+  <section class="cgrid"><h2>Meu papel</h2><div><p>${esc(c.papel)}</p></div></section>
+  <section class="cgrid"><h2>Desafio</h2><div><p>${esc(c.desafio)}</p></div></section>
+  <section class="cgrid"><h2>O que fiz</h2><div><ol>${c.fiz.map(f=>`<li>${f}</li>`).join('')}</ol></div></section>
+  ${c.gal?`<div class="gal">${c.gal.map(g=>`<figure class="${g[2]?'wide':''}"><img src="${esc(g[0])}" alt="${esc(g[1])}" loading="lazy"><figcaption>${esc(g[1])}</figcaption></figure>`).join('')}</div>`:''}
+  <section class="cgrid"><h2>Resultados</h2><div>${c.bars?bars(c.bars):''}${c.table?tbl(c.table):''}${c.res.length?`<ul style="margin-top:18px">${c.res.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}</div></section>
+  <section class="cgrid"><h2>Aprendizado</h2><div><p>${esc(c.apr)}</p></div></section>
+  <div class="next"><a href="#inicio"><small>Voltar</small>Todos os cases</a><a href="#${n.id}" style="text-align:right"><small>Próximo case</small>${esc(n.name)} →</a></div>
+ </div></div></article>`}).join('')+document.getElementById('cases').innerHTML;
+const menu=document.getElementById('menu'),mo=document.getElementById('mopen');
+const setMenu=on=>{menu.classList.toggle('on',on);mo.setAttribute('aria-expanded',on);if(on)menu.querySelector('a').focus()};
+mo.onclick=()=>setMenu(true);
+document.getElementById('mclose').onclick=()=>{setMenu(false);mo.focus()};
+menu.addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('on')){setMenu(false);mo.focus()}});
+const route=()=>{const h=location.hash.slice(1);const c=CASES.find(x=>x.id===h)||(h==='sobre-mim'?{id:h,name:'Sobre mim'}:null);
+ document.querySelectorAll('.case').forEach(a=>a.classList.toggle('on',!!c&&a.id==='case-'+h));
+ document.body.classList.toggle('reading',!!c);
+ if(c){window.scrollTo(0,0);document.title=c.name+' | Joyce Vilar'}
+ else{document.title='Joyce Vilar Portfólio';const t=h&&h!=='inicio'?document.getElementById(h):null;if(t)t.scrollIntoView();else window.scrollTo(0,0)}};
+window.addEventListener('hashchange',route);route();
+
+const setTheme=t=>{if(t==='light')document.documentElement.dataset.site='light';else delete document.documentElement.dataset.site;
+ document.querySelectorAll('.theme button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===(t==='light'?'light':'dark')?'true':'false'));
+ try{localStorage.setItem('jv-site',t)}catch(e){}
+ const tt=document.getElementById('tgltxt');if(tt)tt.textContent=t==='light'?'Fundo escuro':'Fundo claro'};
+document.getElementById('tgl').addEventListener('click',()=>setTheme(document.documentElement.dataset.site==='light'?'dark':'light'));
+document.querySelectorAll('.theme button').forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.t)));
+setTheme(document.documentElement.dataset.site==='light'?'light':'dark');
+
+const PAGES=()=>[...document.querySelectorAll('.home, article.case')];
+const keyOf=el=>el.classList.contains('home')?'home':el.id;
+const ORIG={};PAGES().forEach(el=>{ORIG[keyOf(el)]=el.innerHTML});
+const clean=html=>{const d=new DOMParser().parseFromString('<div id="r">'+html+'</div>','text/html');const r=d.getElementById('r');
+ r.querySelectorAll('script,iframe,object,embed,link,meta,style,form,input,textarea,#edctl').forEach(n=>n.remove());
+ r.querySelectorAll('*').forEach(n=>{[...n.attributes].forEach(at=>{const v=at.value.trim().toLowerCase();if(at.name.startsWith('on')||at.name==='contenteditable'||(/^(href|src|xlink:href)$/.test(at.name)&&v.startsWith('javascript:')))n.removeAttribute(at.name)});if(n.classList)n.classList.remove('ed-hl')});
+ return r.innerHTML};
+const bar=document.createElement('div');bar.className='edbar';bar.hidden=true;
+bar.innerHTML='<span id="edmsg"></span><button id="edtog">Editar página</button><button id="edsave" hidden>Salvar</button><button id="edcancel" class="ghost" hidden>Descartar</button><button id="edreset" class="ghost">Restaurar original</button>';
+document.body.appendChild(bar);
+const ctl=document.createElement('div');ctl.id='edctl';ctl.hidden=true;
+ctl.innerHTML='<button data-a="up" aria-label="Mover para cima" title="Mover para cima">↑</button><button data-a="down" aria-label="Mover para baixo" title="Mover para baixo">↓</button><button data-a="del" aria-label="Excluir bloco" title="Excluir bloco">✕</button>';
+document.body.appendChild(ctl);
+const TXT='h1,h2,h3,p,li,dt,dd,figcaption,.k,.n,.nums b,.nums span,a.big,.when,.org,.next a';
+const BLK='.hrow>div,.tl>li,.edu>div,.crs>li,.ab-facts>div,.fam>div,.evnums>div,.rlist>div,.rcards>div,.shift,.kpis>div,.steps>div,.meters>div,.split figure,.full,.card,.gal figure,.job,.cgrid,.nums>div,.lead>div,.brands li,.chips li,.ficha>div,.cgrid ol>li,.cgrid ul>li,.htop .stmt';
+let editing=false,curB=null,dirty=new Set(),SNAP={},store=null;
+const $=id=>document.getElementById(id);
+const msg=t=>{$('edmsg').textContent=t};
+const curPage=()=>document.querySelector(document.body.classList.contains('reading')?'.case.on':'.home');
+const setEdit=on=>{editing=on;document.body.classList.toggle('editing',on);ctl.hidden=true;
+ document.querySelectorAll('[contenteditable]').forEach(n=>n.removeAttribute('contenteditable'));
+ document.querySelectorAll('.ed-hl').forEach(n=>n.classList.remove('ed-hl'));
+ if(on){const root=curPage();if(root)root.querySelectorAll(TXT).forEach(n=>{if(!n.parentElement.closest('[contenteditable]'))n.setAttribute('contenteditable','true')})}
+ $('edtog').hidden=on;$('edsave').hidden=!on;$('edcancel').hidden=!on;$('edreset').hidden=on;
+ msg(on?'Clique num texto para editar. Passe o mouse num bloco para mover ou excluir.':'')};
+const mark=el=>{const p=el&&el.closest('.home,article.case');if(p)dirty.add(keyOf(p))};
+document.addEventListener('input',e=>{if(editing)mark(e.target)});
+document.addEventListener('click',e=>{if(editing&&e.target.closest('main a'))e.preventDefault()},true);
+const showCtl=b=>{curB=b;document.querySelectorAll('.ed-hl').forEach(n=>n.classList.remove('ed-hl'));b.classList.add('ed-hl');ctl.hidden=false;const r=b.getBoundingClientRect();ctl.style.top=(scrollY+r.top+6)+'px';ctl.style.left=Math.max(8,scrollX+r.right-ctl.offsetWidth-6)+'px'};
+const pick=e=>{if(!editing||e.target.closest('#edctl'))return;const b=e.target.closest(BLK);if(b&&b.closest('.home,article.case'))showCtl(b)};
+document.addEventListener('mouseover',pick);document.addEventListener('focusin',pick);
+ctl.addEventListener('click',e=>{const a=e.target.closest('button');if(!a||!curB)return;const act=a.dataset.a;mark(curB);
+ if(act==='up'&&curB.previousElementSibling)curB.parentNode.insertBefore(curB,curB.previousElementSibling);
+ else if(act==='down'&&curB.nextElementSibling)curB.nextElementSibling.after(curB);
+ else if(act==='del'){curB.remove();curB=null;ctl.hidden=true;msg('Bloco excluído. Use Descartar para desfazer.');return}
+ showCtl(curB)});
+$('edtog').onclick=()=>{SNAP={};PAGES().forEach(el=>{SNAP[keyOf(el)]=el.innerHTML});setEdit(true)};
+$('edcancel').onclick=()=>{PAGES().forEach(el=>{const k=keyOf(el);if(dirty.has(k))el.innerHTML=SNAP[k]});dirty.clear();setEdit(false);msg('Alterações descartadas')};
+$('edsave').onclick=async()=>{if(!dirty.size){setEdit(false);msg('Nada para salvar');return}
+ const keys=[...dirty];setEdit(false);msg('Salvando…');
+ try{for(const k of keys){const el=PAGES().find(p=>keyOf(p)===k);if(el)await store.doc('pages/'+k).set({html:clean(el.innerHTML),at:new Date().toISOString()})}dirty.clear();msg('Salvo')}
+ catch(err){keys.forEach(k=>dirty.add(k));msg('Não foi possível salvar'+(err&&err.code?' ('+err.code+')':''))}};
+$('edreset').onclick=async()=>{msg('Restaurando…');try{const sn=await store.collection('pages').get();for(const d of sn.docs)await store.doc('pages/'+d.id).delete();PAGES().forEach(el=>{el.innerHTML=ORIG[keyOf(el)]});route();msg('Versão original restaurada')}catch(err){msg('Não foi possível restaurar')}};
+window.addEventListener('hashchange',()=>{if(editing)setEdit(true)});
+(async()=>{if(!window.claude||!window.claude.use)return;
+ const user=await window.claude.use('user');store=await window.claude.use('db');
+ if(store){try{const sn=await store.collection('pages').get();sn.docs.forEach(d=>{const el=PAGES().find(p=>keyOf(p)===d.id);const v=d.data();if(el&&v&&typeof v.html==='string')el.innerHTML=clean(v.html)});route()}catch(err){}}
+ const owner=user?await user.isOwner():false;if(owner&&store)bar.hidden=false})();
+}
+
+(async()=>{const b=document.getElementById('cvdl');if(!b)return;let dl=null;
+ try{if(window.claude&&window.claude.use)dl=await window.claude.use('downloads')}catch(e){}
+ if(!dl)return;
+ b.addEventListener('click',async ev=>{ev.preventDefault();const t=b.textContent;
+  try{b.textContent='Baixando…';const r=await fetch('cv.pdf');const data=await r.blob();await dl.save({filename:'Joyce-Vilar-CV.pdf',data});b.textContent=t}
+  catch(e){b.textContent=t;window.open('cv.pdf','_blank')}});
+})();
+</script>
+</body>
+</html>
